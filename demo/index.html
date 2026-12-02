@@ -1,0 +1,177 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>close-enough — Semantic cache for the browser</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500&family=Newsreader:ital,opsz,wght@0,6..72,400;0,6..72,500;1,6..72,400&family=Inter:wght@400;500&display=swap"
+      rel="stylesheet"
+    />
+  </head>
+  <body>
+    <div class="container">
+      <header class="header">
+        <a href="#" class="wordmark">close-enough</a>
+        <nav class="nav">
+          <a href="#try">try</a>
+          <a href="#usage">usage</a>
+          <a href="#notes">notes</a>
+        </nav>
+      </header>
+
+      <section class="intro">
+        <h1><em>Close enough,</em> in the browser.</h1>
+        <p class="lead">
+          A zero-dependency semantic cache for JavaScript. Exact matches return in under a
+          millisecond; similar queries match locally via cosine similarity and persist in
+          <code>IndexedDB</code>.
+        </p>
+        <div class="install-row">
+          <button id="copy-install" class="install" type="button" title="Copy install command">
+            <code>npm install close-enough</code>
+            <span id="copy-label" class="copy-hint">copy</span>
+          </button>
+          <span class="meta-note">2.8 KB core gzip · optional local WASM embedder</span>
+        </div>
+      </section>
+
+      <div class="workspace">
+      <section id="try" class="demo">
+        <div class="search-field">
+          <input
+            id="search-input"
+            type="text"
+            placeholder="Search 94 items… e.g. dish soap, then dish detergent"
+            autocomplete="off"
+            spellcheck="false"
+          />
+          <button id="clear-input-btn" class="text-btn" type="button" hidden>clear</button>
+        </div>
+
+        <div class="status-line">
+          <span id="status-text" class="status-text" data-status="IDLE">
+            Type a query or pick an example below.
+          </span>
+          <span id="model-status" class="model-status">loading MiniLM-L6-v2…</span>
+        </div>
+
+        <div class="examples">
+          <span class="label">Try</span>
+          <span class="example-pair">
+            <button class="example" type="button" data-q="dish soap">dish soap</button>
+            <span class="arrow">→</span>
+            <button class="example" type="button" data-q="dish detergent">dish detergent</button>
+          </span>
+          <span class="example-pair">
+            <button class="example" type="button" data-q="sparkling water">sparkling water</button>
+            <span class="arrow">→</span>
+            <button class="example" type="button" data-q="fizzy water">fizzy water</button>
+          </span>
+          <span class="example-pair">
+            <button class="example" type="button" data-q="iPhone 15">iPhone 15</button>
+            <span class="arrow">→</span>
+            <button class="example" type="button" data-q="iPhone 16">iPhone 16</button>
+          </span>
+          <span class="example-pair">
+            <button class="example" type="button" data-q="cilantro">cilantro</button>
+            <span class="arrow">→</span>
+            <button class="example" type="button" data-q="coriander">coriander</button>
+          </span>
+        </div>
+
+        <div class="controls">
+          <label class="control">
+            <span>threshold</span>
+            <input id="threshold-slider" type="range" min="0.45" max="0.99" step="0.01" value="0.68" />
+            <code id="threshold-value">0.68</code>
+          </label>
+          <label class="control">
+            <input id="guard-toggle" type="checkbox" checked />
+            <span>guard numbers</span>
+          </label>
+          <label class="control">
+            <span>origin</span>
+            <select id="latency-select">
+              <option value="180" selected>180ms</option>
+              <option value="1200">1200ms</option>
+            </select>
+          </label>
+        </div>
+
+        <div id="results-list" class="results" aria-live="polite"></div>
+
+        <div class="cache-bar">
+          <div class="cache-bar-head">
+            <span id="cache-summary" class="muted">Cache empty</span>
+            <button id="clear-cache-btn" class="text-btn" type="button" hidden>flush</button>
+          </div>
+          <div id="cache-entries" class="cache-entries"></div>
+        </div>
+      </section>
+
+      <section id="usage" class="usage">
+        <h2>Usage</h2>
+        <pre class="code"><code>import {
+  createSemanticCache,
+  attachSemanticSearch,
+} from 'close-enough';
+import {
+  transformersEmbedder,
+} from 'close-enough/transformers';
+
+const cache = createSemanticCache({
+  embed: transformersEmbedder(), // MiniLM-L6-v2
+  threshold: 0.75,
+  guardNumbers: true, // blocks iPhone 15 ↔ 16
+  storage: 'indexeddb',
+});
+
+cache.warmup();
+
+const input = document.querySelector('#search');
+attachSemanticSearch(input, {
+  cache,
+  fetcher: (q, signal) =&gt;
+    fetch(`/api/search?q=${encodeURIComponent(q)}`, {
+      signal,
+    }).then((r) =&gt; r.json()),
+  onResults: (items, meta) =&gt;
+    console.log(meta.status, meta.similarity),
+});</code></pre>
+      </section>
+      </div>
+      <section id="notes" class="prose">
+        <h2>How it works</h2>
+        <dl class="notes-list">
+          <dt>Two-tier lookup</dt>
+          <dd>
+            Queries hit a normalized <code>Map</code> first (&lt;1 ms). On miss, an optional
+            embedder computes a unit-normalized <code>Float32Array</code> and scans cached vectors
+            with a plain dot-product loop—under 0.5 ms for 1,000 entries, no HNSW needed.
+          </dd>
+          <dt>Numeric mismatch guard</dt>
+          <dd>
+            Embedding models score <code>iPhone 15</code> and <code>iPhone 16</code> around 0.85.
+            <code>guardNumbers</code> compares extracted numeric tokens and forces a miss whenever
+            numbers disagree.
+          </dd>
+          <dt>Non-blocking cold start</dt>
+          <dd>
+            While the WASM model downloads in the background, Tier 1 exact hits and origin fetches
+            run immediately. Once ready, previously cached entries are backfilled with vectors.
+          </dd>
+        </dl>
+      </section>
+
+      <footer class="footer">
+        <span>close-enough</span>
+        <span class="muted">MIT · zero runtime dependencies</span>
+      </footer>
+    </div>
+
+    <script type="module" src="/src/main.ts"></script>
+  </body>
+</html>

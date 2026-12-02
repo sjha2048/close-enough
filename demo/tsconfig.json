@@ -1,0 +1,15 @@
+{
+  "extends": "../tsconfig.base.json",
+  "compilerOptions": {
+    "lib": ["ES2022", "DOM", "DOM.Iterable"],
+    "baseUrl": ".",
+    "noEmit": true,
+    "paths": {
+      "@demo/*": ["./src/*"],
+      "@core/*": ["../packages/close-enough/src/*"],
+      "close-enough": ["../packages/close-enough/src/index.ts"],
+      "close-enough/transformers": ["../packages/close-enough/src/transformers.ts"]
+    }
+  },
+  "include": ["src"]
+}

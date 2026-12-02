@@ -1,0 +1,13 @@
+{
+  "name": "close-enough-demo",
+  "compatibility_date": "2026-12-01",
+  "assets": {
+    "directory": "./dist"
+  },
+  "routes": [
+    {
+      "pattern": "close-enough.straystream.com",
+      "custom_domain": true
+    }
+  ]
+}

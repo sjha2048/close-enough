@@ -1,0 +1,22 @@
+{
+  "name": "close-enough-monorepo",
+  "private": true,
+  "workspaces": [
+    "packages/*",
+    "demo"
+  ],
+  "scripts": {
+    "build": "npm run build -w close-enough && npm run build -w close-enough-demo",
+    "build:lib": "npm run build -w close-enough",
+    "build:demo": "npm run build -w close-enough-demo",
+    "dev": "npm run dev -w close-enough-demo",
+    "test": "npm run test -w close-enough",
+    "typecheck": "npm run typecheck -w close-enough && npm run typecheck -w close-enough-demo"
+  },
+  "devDependencies": {
+    "tsup": "^8.4.0",
+    "typescript": "^5.8.2",
+    "vite": "^6.2.0",
+    "vitest": "^3.0.8"
+  }
+}
