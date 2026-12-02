@@ -1,0 +1,36 @@
+LICENSE
+  h_5a0a1d6be5b4d2 1-21
+README.md
+  h_5a0a1d6be5b4d2 27,33,43-44,77
+demo/index.html
+  h_5a0a1d6be5b4d2 34,37,120,123
+demo/package.json
+  h_5a0a1d6be5b4d2 13
+demo/src/main.ts
+  h_5a0a1d6be5b4d2 6-7,203
+demo/tsconfig.json
+  h_5a0a1d6be5b4d2 10-11
+demo/vite.config.ts
+  h_5a0a1d6be5b4d2 10-11
+package-lock.json
+  h_5a0a1d6be5b4d2 23,871-874,2538
+package.json
+  h_5a0a1d6be5b4d2 9-10,13-14
+packages/close-enough/LICENSE
+  h_5a0a1d6be5b4d2 1-21
+packages/close-enough/README.md
+  h_5a0a1d6be5b4d2 1,5,10,16-17
+packages/close-enough/package.json
+  h_5a0a1d6be5b4d2 2,6-17,37-38
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.7.6",
+  "base_commit_sha": "01548514afe468796a881fb975f1a7831cbedb11",
+  "prompts": {},
+  "humans": {
+    "h_5a0a1d6be5b4d2": {
+      "author": "sjha2048 <sjha200000@gmail.com>"
+    }
+  }
+}
