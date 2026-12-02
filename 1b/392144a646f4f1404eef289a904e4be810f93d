@@ -1,0 +1,66 @@
+.gitignore
+  h_5a0a1d6be5b4d2 1-5
+README.md
+  h_5a0a1d6be5b4d2 1-218
+demo/index.html
+  h_5a0a1d6be5b4d2 1-177
+demo/package.json
+  h_5a0a1d6be5b4d2 1-15
+demo/src/catalog.ts
+  h_5a0a1d6be5b4d2 1-131
+demo/src/main.ts
+  h_5a0a1d6be5b4d2 1-215
+demo/src/search.ts
+  h_5a0a1d6be5b4d2 1-75
+demo/src/style.css
+  h_5a0a1d6be5b4d2 1-535
+demo/tsconfig.json
+  h_5a0a1d6be5b4d2 1-15
+demo/vite.config.ts
+  h_5a0a1d6be5b4d2 1-18
+demo/wrangler.jsonc
+  h_5a0a1d6be5b4d2 1-13
+package-lock.json
+  h_5a0a1d6be5b4d2 1-2550
+package.json
+  h_5a0a1d6be5b4d2 1-22
+packages/close-enough/README.md
+  h_5a0a1d6be5b4d2 1-37
+packages/close-enough/package.json
+  h_5a0a1d6be5b4d2 1-51
+packages/close-enough/src/cache.ts
+  h_5a0a1d6be5b4d2 1-405
+packages/close-enough/src/dom.ts
+  h_5a0a1d6be5b4d2 1-112
+packages/close-enough/src/index.ts
+  h_5a0a1d6be5b4d2 1-28
+packages/close-enough/src/math.ts
+  h_5a0a1d6be5b4d2 1-76
+packages/close-enough/src/storage.ts
+  h_5a0a1d6be5b4d2 1-100
+packages/close-enough/src/transformers.ts
+  h_5a0a1d6be5b4d2 1-274
+packages/close-enough/src/types.ts
+  h_5a0a1d6be5b4d2 1-149
+packages/close-enough/test/cache.test.ts
+  h_5a0a1d6be5b4d2 1-240
+packages/close-enough/tsconfig.json
+  h_5a0a1d6be5b4d2 1-12
+packages/close-enough/tsup.config.ts
+  h_5a0a1d6be5b4d2 1-30
+packages/close-enough/vitest.config.ts
+  h_5a0a1d6be5b4d2 1-10
+tsconfig.base.json
+  h_5a0a1d6be5b4d2 1-16
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.7.6",
+  "base_commit_sha": "1b392144a646f4f1404eef289a904e4be810f93d",
+  "prompts": {},
+  "humans": {
+    "h_5a0a1d6be5b4d2": {
+      "author": "sjha2048 <sjha200000@gmail.com>"
+    }
+  }
+}
