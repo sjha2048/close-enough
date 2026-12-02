@@ -1,20 +1,20 @@
-# close-enough
+# @sjha2048/close-enough
 
 **Tiny, zero-dependency semantic cache for the browser.**
 
-See the [root repository README](../../README.md) for full documentation, benchmarks, and interactive demo instructions.
+Live demo: [close-enough.straystream.com](https://close-enough.straystream.com) · Source & full docs: [github.com/sjha2048/close-enough](https://github.com/sjha2048/close-enough)
 
 ## Install
 
 ```bash
-npm install close-enough
+npm install @sjha2048/close-enough
 ```
 
 ## Quickstart
 
 ```ts
-import { createSemanticCache, attachSemanticSearch } from 'close-enough';
-import { transformersEmbedder } from 'close-enough/transformers';
+import { createSemanticCache, attachSemanticSearch } from '@sjha2048/close-enough';
+import { transformersEmbedder } from '@sjha2048/close-enough/transformers';
 
 const cache = createSemanticCache({
   embed: transformersEmbedder(),

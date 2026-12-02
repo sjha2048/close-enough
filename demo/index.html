@@ -31,10 +31,10 @@
         </p>
         <div class="install-row">
           <button id="copy-install" class="install" type="button" title="Copy install command">
-            <code>npm install close-enough</code>
+            <code>npm i @sjha2048/close-enough</code>
             <span id="copy-label" class="copy-hint">copy</span>
           </button>
-          <span class="meta-note">2.8 KB core gzip · optional local WASM embedder</span>
+          <span class="meta-note">3.0 KB core gzip · optional local WASM embedder</span>
         </div>
       </section>
 
@@ -117,10 +117,10 @@
         <pre class="code"><code>import {
   createSemanticCache,
   attachSemanticSearch,
-} from 'close-enough';
+} from '@sjha2048/close-enough';
 import {
   transformersEmbedder,
-} from 'close-enough/transformers';
+} from '@sjha2048/close-enough/transformers';
 
 const cache = createSemanticCache({
   embed: transformersEmbedder(), // MiniLM-L6-v2

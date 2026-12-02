@@ -10,6 +10,6 @@
     "typecheck": "tsc --noEmit"
   },
   "dependencies": {
-    "close-enough": "*"
+    "@sjha2048/close-enough": "*"
   }
 }

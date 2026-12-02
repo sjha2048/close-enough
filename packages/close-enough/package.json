@@ -1,8 +1,20 @@
 {
-  "name": "close-enough",
+  "name": "@sjha2048/close-enough",
   "version": "0.1.0",
   "description": "Lightweight, zero-dependency frontend semantic cache (exact match + vector similarity) with optional in-browser Web Worker embeddings.",
   "license": "MIT",
+  "homepage": "https://close-enough.straystream.com",
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/sjha2048/close-enough.git",
+    "directory": "packages/close-enough"
+  },
+  "bugs": {
+    "url": "https://github.com/sjha2048/close-enough/issues"
+  },
+  "publishConfig": {
+    "access": "public"
+  },
   "type": "module",
   "sideEffects": false,
   "main": "./dist/index.cjs",
@@ -22,7 +34,8 @@
   },
   "files": [
     "dist",
-    "README.md"
+    "README.md",
+    "LICENSE"
   ],
   "keywords": [
     "semantic-cache",

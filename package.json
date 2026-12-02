@@ -6,12 +6,12 @@
     "demo"
   ],
   "scripts": {
-    "build": "npm run build -w close-enough && npm run build -w close-enough-demo",
-    "build:lib": "npm run build -w close-enough",
+    "build": "npm run build -w @sjha2048/close-enough && npm run build -w close-enough-demo",
+    "build:lib": "npm run build -w @sjha2048/close-enough",
     "build:demo": "npm run build -w close-enough-demo",
     "dev": "npm run dev -w close-enough-demo",
-    "test": "npm run test -w close-enough",
-    "typecheck": "npm run typecheck -w close-enough && npm run typecheck -w close-enough-demo"
+    "test": "npm run test -w @sjha2048/close-enough",
+    "typecheck": "npm run typecheck -w @sjha2048/close-enough && npm run typecheck -w close-enough-demo"
   },
   "devDependencies": {
     "tsup": "^8.4.0",

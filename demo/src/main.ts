@@ -3,8 +3,8 @@ import {
   attachSemanticSearch,
   createSemanticCache,
   type CacheMeta,
-} from 'close-enough';
-import { transformersEmbedder } from 'close-enough/transformers';
+} from '@sjha2048/close-enough';
+import { transformersEmbedder } from '@sjha2048/close-enough/transformers';
 import { simulatedSlowSearch, type SearchResponse } from '@demo/search';
 
 const searchInput = document.getElementById('search-input') as HTMLInputElement;
@@ -200,7 +200,7 @@ cacheEntriesEl.addEventListener('click', (event) => {
 let copyTimer: number | undefined;
 copyInstallBtn.addEventListener('click', async () => {
   try {
-    await navigator.clipboard.writeText('npm install close-enough');
+    await navigator.clipboard.writeText('npm i @sjha2048/close-enough');
     copyLabel.textContent = 'copied';
   } catch {
     copyLabel.textContent = 'failed';

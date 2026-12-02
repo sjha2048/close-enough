@@ -7,8 +7,8 @@ export default defineConfig({
     alias: {
       '@demo': resolve(__dirname, 'src'),
       '@core': resolve(__dirname, '../packages/close-enough/src'),
-      'close-enough/transformers': resolve(__dirname, '../packages/close-enough/src/transformers.ts'),
-      'close-enough': resolve(__dirname, '../packages/close-enough/src/index.ts'),
+      '@sjha2048/close-enough/transformers': resolve(__dirname, '../packages/close-enough/src/transformers.ts'),
+      '@sjha2048/close-enough': resolve(__dirname, '../packages/close-enough/src/index.ts'),
     },
   },
   build: {

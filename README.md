@@ -24,13 +24,13 @@ Two-tier client-side caching (**exact match** + **`Float32Array` cosine similari
 ## Install
 
 ```bash
-npm install close-enough
+npm install @sjha2048/close-enough
 ```
 
 Or drop in via UMD `<script>` tag (exposes `window.CloseEnough`):
 
 ```html
-<script src="https://unpkg.com/close-enough/dist/close-enough.umd.js"></script>
+<script src="https://unpkg.com/@sjha2048/close-enough/dist/close-enough.umd.js"></script>
 ```
 
 ---
@@ -40,8 +40,8 @@ Or drop in via UMD `<script>` tag (exposes `window.CloseEnough`):
 ### 1. Wrap any async fetcher (React, Vue, Svelte, vanilla JS)
 
 ```ts
-import { createSemanticCache } from 'close-enough';
-import { transformersEmbedder } from 'close-enough/transformers';
+import { createSemanticCache } from '@sjha2048/close-enough';
+import { transformersEmbedder } from '@sjha2048/close-enough/transformers';
 
 const cache = createSemanticCache({
   embed: transformersEmbedder(), // Xenova/all-MiniLM-L6-v2 (q8) in a Web Worker
@@ -74,7 +74,7 @@ const { data, meta } = await cache.fetch(query, (q, signal) =>
 ### 2. Attach directly to a search `<input>`
 
 ```ts
-import { attachSemanticSearch } from 'close-enough';
+import { attachSemanticSearch } from '@sjha2048/close-enough';
 
 const instance = attachSemanticSearch(document.querySelector('#search')!, {
   cache,
